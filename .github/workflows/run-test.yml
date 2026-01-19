@@ -1,0 +1,58 @@
+name: Run automation test
+run-name: Run automation test in ${{ github.ref_name }} by @${{ github.actor }}
+on:
+  workflow_dispatch:
+    inputs:
+      screenshot_mode:
+        type: choice
+        description: Choose screenshot mode
+        options:
+          - on
+          - off
+          - only-on-failure
+        default: only-on-failure
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.actor }}
+  cancel-in-progress: true
+
+env:
+  PROJECT_ID: playwright-cucumber-boilerplate-example
+  SERVICE_ID: default
+
+jobs:
+  automation-test:
+    name: Run automation test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Chrome
+        uses: browser-actions/setup-chrome@v1
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 22.x
+          cache: "npm"
+      - name: Install root dependencies
+        run: npm install
+      - name: Install Playwright browsers
+        working-directory: test-app
+        run: npx playwright install chromium
+      - name: Install test-app dependencies
+        working-directory: test-app
+        run: npm install
+      - name: Install boilerplate
+        working-directory: test-app
+        run: npm run install:boilerplate
+      - name: Test
+        working-directory: test-app
+        run: npm run test
+        env:
+          SCREENSHOT_MODE: ${{ inputs.screenshot_mode }}
+          ENABLE_HEADLESS_MODE: true
+        continue-on-error: true
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: Playwright Cucumber Boilerplate Automation Test Reports
+          path: |
+            test-app/playwright-report/

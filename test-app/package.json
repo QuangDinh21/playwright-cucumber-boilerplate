@@ -1,0 +1,27 @@
+{
+  "name": "playwright-cucumber-boilerplate-example",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "TSX_NODE_OPTIONS='' npx tsx node_modules/playwright-bdd/dist/cli/index.js && npx tsx node_modules/@playwright/test/cli.js test",
+    "install:boilerplate": "cd .. && npm run pack && cd - && npm install ../*.tgz"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.3",
+    "adm-zip": "^0.5.16",
+    "axios": "^1.7.7",
+    "dotenv": "^17.2.3",
+    "playwright-bdd": "^7.5.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@gu-corp/playwright-cucumber-boilerplate": "file:../gu-corp-playwright-cucumber-boilerplate-1.0.0.tgz"
+  }
+}

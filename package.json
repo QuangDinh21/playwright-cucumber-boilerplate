@@ -1,0 +1,76 @@
+{
+  "name": "@gu-corp/playwright-cucumber-boilerplate",
+  "version": "1.0.0",
+  "description": "Reusable Playwright Cucumber step definitions and support functions",
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "exports": {
+    "./src/steps/then": {
+      "types": "./src/steps/then.ts",
+      "import": "./src/steps/then.ts",
+      "require": "./src/steps/then.ts"
+    },
+    "./src/steps/given": {
+      "types": "./src/steps/given.ts",
+      "import": "./src/steps/given.ts",
+      "require": "./src/steps/given.ts"
+    },
+    "./src/steps/when": {
+      "types": "./src/steps/when.ts",
+      "import": "./src/steps/when.ts",
+      "require": "./src/steps/when.ts"
+    },
+    "./src/steps/*": {
+      "types": "./src/steps/*.ts",
+      "import": "./src/steps/*.ts",
+      "require": "./src/steps/*.ts"
+    },
+    "./src/support/*": {
+      "types": "./src/support/*.ts",
+      "import": "./src/support/*.ts",
+      "require": "./src/support/*.ts"
+    },
+    "./src/fixtures/baseFixtures": {
+      "types": "./src/fixtures/baseFixtures.ts",
+      "import": "./src/fixtures/baseFixtures.ts",
+      "require": "./src/fixtures/baseFixtures.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "pack": "npm pack",
+    "clean": "rm -rf dist *.tgz"
+  },
+  "keywords": [
+    "playwright",
+    "bdd",
+    "cucumber",
+    "testing",
+    "e2e"
+  ],
+  "author": "",
+  "license": "ISC",
+  "peerDependencies": {
+    "@playwright/test": "^1.57.0",
+    "playwright-bdd": "^7.5.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": false
+    },
+    "playwright-bdd": {
+      "optional": false
+    },
+    "typescript": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "@types/mime-types": "^2.1.4",
+    "@types/node": "^25.0.3",
+    "typescript": "^5.3.3"
+  }
+}
