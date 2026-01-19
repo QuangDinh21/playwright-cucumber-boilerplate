@@ -31,12 +31,12 @@ export function defineWhenSteps<TestFixtures extends BaseTestFixtures>(
     await clickElement(action as 'click' | 'doubleClick', getLocator(page, selector, true));
   });
 
-  When('I click on the {string}', async ({ page }: TestFixtures, selector: string) => {
+  When('I click on the element {string}', async ({ page }: TestFixtures, selector: string) => {
     await clickElement('click', getLocator(page, selector, true));
   });
 
-  When('I {string} {string} to the inputfield {string}', async ({ page }: TestFixtures, method: string, value: string, selector: string) => {
-    await setInputField(method, value, getLocator(page, selector, true));
+  When('I add {string} to the inputfield {string}', async ({ page }: TestFixtures, method: string, value: string, selector: string) => {
+    await setInputField('add', value, getLocator(page, selector, true));
   });
 
   When('I set {string} to the inputfield {string}', async ({ page }: TestFixtures, value: string, selector: string) => {
